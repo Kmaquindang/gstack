@@ -61,6 +61,9 @@
 
 **Description:** {What is wrong, expected vs actual.}
 
+**Discovery** *(mandatory for P1/P2 per Rule 16)*:
+![Discovery — what the issue looks like in situ](screenshots/issue-NNN-discovery.png)
+
 **Repro Steps:**
 
 1. Navigate to {URL}

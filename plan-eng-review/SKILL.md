@@ -822,6 +822,11 @@ Before reviewing anything, answer these questions:
    - How will users download or install it (GitHub Releases, package manager, container registry)?
    If the plan defers distribution, flag it explicitly in the "NOT in scope" section — don't let it silently drop.
 
+7. **Eval-first check (Principle 7):** Does this plan change AI-driven behavior (extraction parsers, prompt outputs, classifiers, redactors, agent decisions)? If yes:
+   - Reference the eval file path. Was the eval written before the parser/prompt, or after?
+   - If no eval exists, flag as **critical gap** — by Principle 7 in CLAUDE.md, an AI feature without an eval is not shippable. Propose: write the eval first (empty dataset is fine), then implement the behavior.
+   - Skip if the plan is pure infrastructure (deploy, config, refactor with no behavior change).
+
 If the complexity check triggers (8+ files or 2+ new classes/services), proactively recommend scope reduction via AskUserQuestion — explain what's overbuilt, propose a minimal version that achieves the core goal, and ask whether to reduce or proceed as-is. If the complexity check does not trigger, present your Step 0 findings and proceed directly to Section 1.
 
 Always work through the full interactive review: one section at a time (Architecture → Code Quality → Tests → Performance) with at most 8 top issues per section.
